@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4B2E83">
+  <title>Huskillion: Daily UW Trivia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="world"><canvas id="scene" width="480" height="270" role="img" aria-label="A husky riding Drumheller Fountain"></canvas></div>
+
+  <header>
+    <div class="corner left">
+      <button class="card icon" id="btn-help" type="button" aria-label="Menu and help">☰</button>
+      <p class="card badge">Climbed<span><b id="hud-altitude">0</b> ft</span></p>
+    </div>
+    <div class="rounds">
+      <ol id="hud-rounds" aria-label="Round progress"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+      <p class="card" id="hud-prompt">Prompt 1 of 7</p>
+    </div>
+    <div class="corner right">
+      <p class="card streak" title="Daily streak">🔥 <b id="hud-streak">0</b></p>
+      <button class="card icon" id="btn-mute" type="button">🔊</button>
+      <p class="card badge">Score<span><b id="hud-score">0</b></span></p>
+    </div>
+    <h1 class="brand">Huskillion</h1>
+  </header>
+
+  <main>
+    <div id="screen-start">
+      <button class="primary" id="btn-start" type="button">Start today’s climb</button>
+      <p class="card chip"><span id="hud-mode">Daily challenge</span> · <span id="hud-date"></span></p>
+    </div>
+
+    <div id="screen-round" hidden>
+      <div class="card prompt-card">
+        <span id="round-category"></span>
+        <button id="btn-skip" type="button" aria-label="Skip this prompt" title="Skip">×</button>
+        <h2 id="round-prompt"></h2>
+        <p id="round-hint" hidden></p>
+        <p class="rarer">▲ Rarer answers climb higher ▲</p>
+      </div>
+      <div class="dock">
+        <p class="feedback" id="round-feedback" aria-live="polite"></p>
+        <form id="answer-form" class="input-row" autocomplete="off">
+          <span id="round-timer" role="timer">25</span>
+          <input id="answer-input" type="text" maxlength="60" spellcheck="false" placeholder="TYPE AN ANSWER..." aria-label="Your answer">
+          <button class="primary" id="btn-submit" type="submit">GO</button>
+        </form>
+        <div class="timer-track"><div id="timer-fill"></div></div>
+        <div class="card result" id="round-result" hidden>
+          <p id="result-answer"></p>
+          <span class="pill" id="result-tier"></span>
+          <p id="result-points"></p>
+          <button class="primary" id="btn-next" type="button">Next prompt</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Unofficial fan game. Not affiliated with the University of Washington.</footer>
+
+  <dialog id="modal-recap" aria-labelledby="recap-rank">
+    <div class="recap-card">
+      <h2 id="recap-rank"></h2>
+      <p class="recap-date" id="recap-date"></p>
+      <div class="recap-top"><p><b id="recap-score">0</b> pts</p><p><b id="recap-feet">0</b> / 700 ft</p></div>
+      <div id="recap-chart" aria-hidden="true"></div>
+      <p class="chart-note">Sample curve, not real player data</p>
+      <ol id="recap-list"></ol>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btn-share" type="button">Share</button>
+      <button id="btn-close-recap" type="button">Home</button>
+      <button id="btn-practice" type="button">Practice</button>
+    </div>
+    <p id="share-feedback" aria-live="polite"></p>
+    <pre id="share-grid" hidden></pre>
+  </dialog>
+
+  <dialog id="modal-help" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <p>You get 25 seconds per prompt. The first accepted answer locks in. Rarer answers score more.</p>
+    <ul id="help-legend"></ul>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+
+  <div id="vignette" aria-hidden="true"></div>
+
+  <script src="questions.js"></script>
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
