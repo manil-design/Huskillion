@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#4B2E83">
   <title>Huskillion: Daily UW Trivia</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400..700&family=Silkscreen:wght@400;700&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css?v=flight3">
 </head>
 <body>
   <div class="world"><canvas id="scene" width="480" height="270" role="img" aria-label="A husky riding Drumheller Fountain"></canvas></div>
@@ -50,7 +51,7 @@
           <button class="primary" id="btn-submit" type="submit">GO</button>
         </form>
         <div class="timer-track"><div id="timer-fill"></div></div>
-        <div class="card result" id="round-result" hidden>
+        <div class="card result" aria-live="polite" id="round-result" hidden>
           <p id="result-answer"></p>
           <span class="pill" id="result-tier"></span>
           <p id="result-points"></p>
@@ -66,9 +67,9 @@
     <div class="recap-card">
       <h2 id="recap-rank"></h2>
       <p class="recap-date" id="recap-date"></p>
-      <div class="recap-top"><p><b id="recap-score">0</b> pts</p><p><b id="recap-feet">0</b> / 700 ft</p></div>
-      <div id="recap-chart" aria-hidden="true"></div>
-      <p class="chart-note">Sample curve, not real player data</p>
+      <div class="recap-top"><p><b id="recap-score">0</b> / 700 pts</p><p><b id="recap-feet">0</b> / 1400 ft</p></div>
+      
+      <p class="chart-note">Select a prompt to explore its answers.</p>
       <ol id="recap-list"></ol>
     </div>
     <div class="actions">
@@ -82,7 +83,7 @@
 
   <dialog id="modal-help" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
-    <p>You get 25 seconds per prompt. The first accepted answer locks in. Rarer answers score more.</p>
+    <p>You get 25 seconds per prompt. The first accepted answer locks in. Rarer answers score more. Tap sky props to make them react.</p>
     <ul id="help-legend"></ul>
     <form method="dialog"><button class="primary">Got it</button></form>
   </dialog>
@@ -91,7 +92,7 @@
 
   <script src="questions.js"></script>
   <script src="audio.js"></script>
-  <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="art.js?v=flight3"></script>
+  <script src="game.js?v=flight3"></script>
 </body>
 </html>
